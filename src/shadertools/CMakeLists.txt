@@ -34,6 +34,13 @@ qt_internal_add_module(ShaderTools
         Qt::GuiPrivate
 )
 
+if(OS2)
+    if(NOT EXISTS "${CMAKE_SYSROOT}/lib/pthreads_s.a")
+        message(FATAL_ERROR "OS/2 pthread import library not found: ${CMAKE_SYSROOT}/lib/pthreads_s.a")
+    endif()
+    target_link_libraries(ShaderTools PRIVATE "${CMAKE_SYSROOT}/lib/pthreads_s.a")
+endif()
+
 ## Scopes:
 #####################################################################
 
